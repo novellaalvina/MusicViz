@@ -22,30 +22,58 @@
   <script src="js/script.js"></script>
   <script src="js/song_feature_model.js"></script>
   <script src="js/song_model.js"></script>
-  <script>
-    // Function to read and populate the dropdown from the file
-    function populateDropdownFromFile(filename) {
-        fetch(filename)
-            .then(response => response.text())
-            .then(data => {
-                const dropdown = document.getElementById('song_dataset');
-                const options = data.split('\n');
+  <!-- <script>
+        // Get a reference to the dropdown element
+    const dropdown = document.getElementById("song_dataset");
 
-                options.forEach(option => {
-                    if (option.trim() !== '') {
-                        const optionElement = document.createElement('option');
-                        optionElement.textContent = option;
-                        dropdown.appendChild(optionElement);
-                    }
-                });
-            })
-            .catch(error => {
-                console.error('Error loading file: ' + error);
+    // Make a XMLHttpRequest to fetch the text file
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "Data/songs.txt", true);
+
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            // Split the text file content into an array of lines
+            const lines = xhr.responseText.split('\n');
+
+            // Populate the dropdown with the values from the text file
+            lines.forEach(function (line) {
+                const option = document.createElement("option");
+                option.text = line.trim();
+                option.value = line.trim();
+                dropdown.appendChild(option);
             });
+        } else {
+            console.error("Failed to fetch data.txt");
+        }
+    };
+
+    xhr.send();
+
+  </script> -->
+  <script>
+      // Function to read and populate the dropdown from the file
+      // Function to load data from the text file
+    function loadData() {
+      fetch('./Data/songs.txt')
+        .then(response => response.text())
+        .then(data => {
+          const dropdown = document.getElementById('song_dataset');
+          const lines = data.split('\n');
+          lines.forEach(line => {
+            const option = document.createElement('option');
+            option.text = line.trim();
+            option.value = line.trim();
+            dropdown.appendChild(option);
+          });
+        })
+        .catch(error => console.error('Error loading data:', error));
     }
 
-    // Call the function to populate the dropdown from the file
-    populateDropdownFromFile('Data/songs.txt');
+    // Call the function to load data when the page loads
+    loadData();
+
+      // // Call the function to populate the dropdown from the file
+      // populateDropdownFromFile('Data/songs.txt');
 </script>
 </head>
 
@@ -65,7 +93,7 @@
         <span>
           <label>Song:</label>
           <select id="song_dataset">
-            <option value="" selected>Select an option</option>
+            <option value="" selected>Select a song</option>
           </select>
         </span>
   </div>
