@@ -22,6 +22,31 @@
   <script src="js/script.js"></script>
   <script src="js/song_feature_model.js"></script>
   <script src="js/song_model.js"></script>
+  <script>
+    // Function to read and populate the dropdown from the file
+    function populateDropdownFromFile(filename) {
+        fetch(filename)
+            .then(response => response.text())
+            .then(data => {
+                const dropdown = document.getElementById('song_dataset');
+                const options = data.split('\n');
+
+                options.forEach(option => {
+                    if (option.trim() !== '') {
+                        const optionElement = document.createElement('option');
+                        optionElement.textContent = option;
+                        dropdown.appendChild(optionElement);
+                    }
+                });
+            })
+            .catch(error => {
+                console.error('Error loading file: ' + error);
+            });
+    }
+
+    // Call the function to populate the dropdown from the file
+    populateDropdownFromFile('Data/songs.txt');
+</script>
 </head>
 
 <body>
@@ -40,10 +65,7 @@
         <span>
           <label>Song:</label>
           <select id="song_dataset">
-            <option value="covid_us">The US</option>
-            <option selected value="covid_utah">Utah</option>
-            <option value="covid_ca">California</option>
-            <option value="covid_ny">New York</option>
+            <option value="" selected>Select an option</option>
           </select>
         </span>
   </div>

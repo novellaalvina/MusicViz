@@ -3,7 +3,6 @@ class Songs{
    * Creates a Tree Object
    * Populates a single attribute that contains a list (array) of Node objects to be used by the other functions in this class
    * @param {json} data - json
-   * @param {songFeatures[]} - array of songFeatures objects
    */
   constructor(data) {
     this.songs = []
@@ -12,15 +11,15 @@ class Songs{
     for (const key in data) {
         const json_obj = [data[key]]
         json_obj.forEach((item) => {
-            nodeID = key;
-            danceability = item.danceability;   
-            energy = item.energy;
-            speechiness = item.speechiness;
-            acousticness = item.acousticness;
-            valence = item.valence;
-            tempo = item.tempo;
+            let nodeID = key;
+            let danceability = item.danceability;   
+            let energy = item.energy;
+            let speechiness = item.speechiness;
+            let acousticness = item.acousticness;
+            let valence = item.valence;
+            let tempo = item.tempo;
 
-            const newSongFeatures = songFeatures(nodeID, danceability, energy, speechiness, acousticness, valence, tempo)
+            const newSongFeatures = new songFeatures(nodeID, danceability, energy, speechiness, acousticness, valence, tempo)
             this.songs.push(newSongFeatures)
         })
     }

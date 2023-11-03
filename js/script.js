@@ -22,4 +22,4 @@ function fetchJSONFile (path, callback) {
   // this is the function executed as a callback when parsing is done
   fetchJSONFile('Data/song_features.json', function (data) {
     const allSongFeatures = new Songs(data)
-    });
+  });
