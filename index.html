@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DataViz Chipmunks</title>
+  <style>
+    circle {
+      fill: gray;
+    }
+
+    .label {
+      fill: #fff;
+      font-weight: bold;
+      text-anchor: middle;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+  </style>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/song_feature_model.js"></script>
+  <script src="js/song_model.js"></script>
+</head>
+
+<body>
+    <h3>MusicViz - A Dive Into The Symphonies</h3>
+  <div>
+    <h6>
+      Novella Alvina - u1413401@utah.edu - u1413401
+    </h6>
+    <h6>
+        Avishek Choudhury
+    </h6>
+    <h6>
+      Jinol Shah
+    </h6>
+    <div class="toolbox">
+        <span>
+          <label>Song:</label>
+          <select id="song_dataset">
+            <option value="covid_us">The US</option>
+            <option selected value="covid_utah">Utah</option>
+            <option value="covid_ca">California</option>
+            <option value="covid_ny">New York</option>
+          </select>
+        </span>
+  </div>
+</body>
+</html>
