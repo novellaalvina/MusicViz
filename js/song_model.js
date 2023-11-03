@@ -10,7 +10,7 @@ class Songs{
     
     // make songFeature object for each song
     for (const key in data) {
-        json_obj = [data[key]]
+        const json_obj = [data[key]]
         json_obj.forEach((item) => {
             nodeID = key;
             danceability = item.danceability;   
