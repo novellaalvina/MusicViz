@@ -16,7 +16,7 @@ wordDictionary = {
     2010: defaultdict(int)
 }
     
-musicData = 'tcc_ceds_music.csv'
+musicData = 'Data/tcc_ceds_music.csv'
 dfMusic = pd.read_csv(musicData)
 yearLyrics = dfMusic.iloc[:, [3, 5]].values
 
@@ -38,7 +38,7 @@ for key in wordDictionary:
         count += 1
         largestRadius, count = (largestRadius - 1, 0) if count == 5 else (largestRadius, count)
 
-with open("wordDistribution.json", "w") as outfile: 
+with open("Data/wordDistribution.json", "w") as outfile: 
     outfile.write(json.dumps(wordDictionary, indent=4))
 
 print(0)
