@@ -17,6 +17,10 @@ const radialScale = d3.scaleLinear()
   .range([0, 250]);
 const ticks = [2, 4, 6, 8, 10];
 
+const line = d3.line()
+    .x(d => d.x)
+    .y(d => d.y);
+
 function angleToCoordinate(angle, value){
   let x = Math.cos(angle) * radialScale(value);
   let y = Math.sin(angle) * radialScale(value);
@@ -93,6 +97,16 @@ function setup(){
   );
 }
 
+function getPathCoordinates(data_point){
+  let coordinates = [];
+  for (var i = 0; i < features.length; i++){
+      let ft_name = features[i];
+      let angle = (Math.PI / 2) + (2 * Math.PI * i / features.length);
+      coordinates.push(angleToCoordinate(angle, data_point[ft_name]));
+  }
+  return coordinates;
+}
+
 function constructScales(data, width, selectedMetric) {
   const valueScale = d3
     .scaleLinear()
@@ -120,6 +134,7 @@ function scalingRange(){
 }
 
 setup()
+
 // call fetchJSONFile
 // this is the function executed as a callback when parsing is done
 fetchJSONFile('Data/song_features.json', function (data) {
