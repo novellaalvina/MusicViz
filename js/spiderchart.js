@@ -3,7 +3,7 @@ const CHART_WIDTH = 800;
 const CHART_HEIGHT = 800;
 const MARGIN = { left: 80, bottom: 20, top: 60, right: 20 };
 const ANIMATION_DUATION = 300;
-const features = ["danceability", "energy", "speechiness", "acousticness", "valence", "tempo"]
+const features = ["danceability", "energy", "speechiness", "acousticness", "valence"]
 
 const selectElem = document.getElementById("song_dataset");
 // When a new <option> is selected

@@ -17,7 +17,7 @@ class Songs{
             let speechiness = item.speechiness;
             let acousticness = item.acousticness;
             let valence = item.valence;
-            let tempo = item.tempo;
+            // let tempo = item.tempo;
 
             const newSongFeatures = new songFeatures(nodeID, danceability, energy, speechiness, acousticness, valence, tempo)
             this.songs.push(newSongFeatures)

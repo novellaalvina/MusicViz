@@ -16,6 +16,6 @@ class songFeatures {
         this.speechiness = speechiness;
         this.acousticness = acousticness;
         this.valence = valence;
-        this.tempo = tempo;
+        // this.tempo = tempo;
     }
 }
