@@ -1,0 +1,32 @@
+async function loadData () {
+    // const artistsData = await d3.json('Data/artist_details.csv');
+    const songsData = await d3.json('Data/songs.json');
+    const songsFeaturesData = await d3.json('Data/song_features.json');
+
+    for (const key in songsData) {
+        songsFeaturesData[key]['name'] = songsData[key]['name'];
+    }
+
+    return {songsFeaturesData};
+}
+
+const globalApplicationState = {
+    spiderData: null,
+    spiderChart: null,
+    heatData: null,
+    heatMap: null
+};
+
+loadData().then(loadedData => {
+    globalApplicationState.spiderData = loadedData.songsFeaturesData;
+    globalApplicationState.heatData = null;
+    globalApplicationState.clusterData = null;
+
+    let spiderChart = new spider(globalApplicationState);
+    let heatMap = new heat(globalApplicationState);
+    let clusterPlot = new cluster(globalApplicationState);
+
+    globalApplicationState.spiderChart = spiderChart;
+    globalApplicationState.heatMap = heatMap;
+    globalApplicationState.clusterPlot = clusterPlot;
+});

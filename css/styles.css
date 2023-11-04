@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 15%;
+    background-color: #333;
+    padding: 20px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    background-color: #555;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.visualization {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    width: 85%;
+}
+
+#dropContainer {
+    display: flex;
+    height: 30px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    background-color: #555;
+}
+
+select {
+    text-align: center;
+}
+
+#spiderChart {
+    flex: 1;
+    width: 100%;
+    background-color: bisque;
+}

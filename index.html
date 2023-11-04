@@ -1,80 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <title>DataViz Chipmunks</title>
-  <style>
-    /* circle {
-      fill: none;
-      stroke: gray;
-    } */
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
 
-    .label {
-      fill: #fff;
-      font-weight: bold;
-      text-anchor: middle;
-      font-size: 11px;
-      letter-spacing: 1px;
-      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    }
-  </style>
-  <script src="https://d3js.org/d3.v7.min.js"></script>
+    <title>Music Visualization</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <script src="js/spider.js"></script>
+    <script src="js/heat.js"></script>
+    <script src="js/cluster.js"></script>
+    <script src="js/script.js"></script>
+
 </head>
-
-<body>
-    <h3>MusicViz - A Dive Into The Symphonies</h3>
-  <div>
-    <h6>
-      Novella Alvina - u1413401@utah.edu - u1413401
-    </h6>
-    <h6>
-        Avishek Choudhury
-    </h6>
-    <h6>
-      Jinol Shah
-    </h6>
-    <div class="toolbox">
-        <span>
-          <label>Song:</label>
-          <select id="song_dataset">
-            <!-- <option value="" selected>Select a song</option> -->
-            <option value="Bad Day" selected>Bad Day</option>
-          </select>
-        </span>
-  </div>
-  <br />
-
-  <div class="spider-chart">
-    <div class="chart">
-      <h2>Spider Chart</h2>
-      <div id="SpiderChart-div">
-      </div>
-    </div>
-</body>
-<script>
-  // Function to read and populate the dropdown from the file
-  // Function to load data from the text file
-function loadData(filename) {
-  fetch(filename)
-    .then(response => response.text())
-    .then(data => {
-      const dropdown = document.getElementById('song_dataset');
-      const lines = data.split('\n');
-      lines.forEach(line => {
-        const option = document.createElement('option');
-        option.text = line.trim();
-        option.value = line.trim();
-        dropdown.appendChild(option);
-      });
-    })
-    .catch(error => console.error('Error loading data:', error));
-}
-
-// Call the function to load data when the page loads
-loadData('./Data/songs.txt');
-</script>
-<script src="js/spiderchart.js"></script>
-<script src="js/song_feature_model.js"></script>
-<script src="js/song_model.js"></script>
+    <body>
+        <div class="container">
+            <div class="sidebar">
+                <button id="spider">Spider Chart</button>
+                <button id="heat">Heat Map</button>
+                <button id="cluster">Cluster Map</button>
+            </div>
+            <div class="visualization">Visualizations Here</div>
+        </div>
+    </body>
 </html>
