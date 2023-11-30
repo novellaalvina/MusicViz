@@ -2,12 +2,16 @@ async function loadData () {
     // const artistsData = await d3.json('Data/artist_details.csv');
     const songsData = await d3.json('Data/songs.json');
     const songsFeaturesData = await d3.json('Data/song_features.json');
+    const heatMapData = await d3.csv("Data/genreDistribution.csv");
 
     for (const key in songsData) {
         songsFeaturesData[key]['name'] = songsData[key]['name'];
     }
 
-    return {songsFeaturesData};
+    return {
+        "songsFeaturesData" : songsFeaturesData, 
+        "heatMapData" : heatMapData
+    };
 }
 
 const globalApplicationState = {
@@ -19,7 +23,7 @@ const globalApplicationState = {
 
 loadData().then(loadedData => {
     globalApplicationState.spiderData = loadedData.songsFeaturesData;
-    globalApplicationState.heatData = null;
+    globalApplicationState.heatData = loadedData.heatMapData;
     globalApplicationState.clusterData = null;
 
     let spiderChart = new spider(globalApplicationState);
