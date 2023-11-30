@@ -31,6 +31,7 @@ body {
     flex-direction: column;
     padding: 20px;
     width: 85%;
+    position: relative;
 }
 
 #dropContainer {
@@ -56,4 +57,8 @@ select {
     flex: 1;
     width: 100%;
     background-color: bisque;
+}
+
+.tick text {
+    font-size: 1.15em;
 }

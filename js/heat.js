@@ -3,7 +3,7 @@ class heat {
     constructor(globalApplicationState) {
         this.globalApplicationState = globalApplicationState;
         this.heatData = globalApplicationState.heatData;
-        console.log(this.heatData);
+        
         d3.select('#heat')
           .on('click', (event) => this.setup(event));
     
@@ -33,9 +33,39 @@ class heat {
     }
 
     plotHeat() {
-        console.log("Plotting heat axes...");
 
         let heatMap = d3.select('#heatMap');
+        let vis = d3.select('.visualization');
+
+        var tooltip = vis
+                        .append("div")
+                        .attr("class", "tooltip")
+                        .style("opacity", 0)
+                        .style('position', 'absolute')
+                        .style("background-color", "white")
+                        .style("border", "solid")
+                        .style("border-width", "2px")
+                        .style("border-radius", "5px")
+                        .style("padding", "5px")
+        
+        const mouseover = function(event,d) {
+            tooltip.style("opacity", 1);
+            d3.select(this)
+              .style("stroke", "black");
+        }
+
+        const mousemove = function(event,d) {
+            tooltip
+                .html(d.variable + "<br>" + d.group + "<br>Value: " + d.value)
+                .style("left", (event.x) - this.getBoundingClientRect().width * 3 + "px")
+                .style("top", (event.y) + "px")
+        }
+
+        const mouseleave = function(d) {
+            tooltip.style("opacity", 0);
+            d3.select(this)
+              .style("stroke", "none");
+        }
 
         // Labels of row and columns
         var myGroups = ["1950-1960", "1960-1970", "1970-1980", "1980-1990", "1990-2000", "2000-2010", "2010-2020"]
@@ -68,12 +98,18 @@ class heat {
 
         //Read the data
         heatMap.selectAll()
-            .data(this.heatData, function(d) {return d.group+':'+d.variable;})
+            .data(this.heatData, d => d.group+':'+d.variable)
             .join("rect")
-            .attr("x", (d) => this.centerX - this.smaller / 2 + x(d.group))
-            .attr("y", (d) => this.centerY - this.smaller / 2 + y(d.variable))
-            .attr("width", x.bandwidth() )
-            .attr("height", y.bandwidth() )
-            .style("fill", (d) => myColor(d.value))
+            .attr("class", "heatBlock")
+            .attr("x", d => this.centerX - this.smaller / 2 + x(d.group) + x.bandwidth() * 0.05)
+            .attr("y", d => this.centerY - this.smaller / 2 + y(d.variable))
+            .attr("width", x.bandwidth() * 0.95)
+            .attr("height", y.bandwidth() * 0.95)
+            .attr("rx", "4")
+            .attr("ry", "4")
+            .style("fill", d => myColor(d.value))
+            .on("mouseover", mouseover)
+            .on("mousemove", mousemove)
+            .on("mouseleave", mouseleave)
     }
 };
