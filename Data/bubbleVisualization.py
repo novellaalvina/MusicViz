@@ -7,6 +7,13 @@ import json
 yearLyrics = ...  
 
 wordDictionary = {
+    "decade": 0,
+    "word": "",
+    "count": 0,
+    "radius": 0
+}
+
+wordDictionary = {
     1950: defaultdict(int),
     1960: defaultdict(int),
     1970: defaultdict(int),
@@ -27,7 +34,7 @@ for line in yearLyrics:
         wordDictionary[decade][word] += 1
 
 for key in wordDictionary:
-    topWordsCount = int (len(wordDictionary[key]) / 20)
+    topWordsCount = int (len(wordDictionary[key]) / 100)
     topWordsCount = int (topWordsCount - topWordsCount % 5)
     wordDictionary[key] = dict(sorted(wordDictionary[key].items(), key=lambda item: item[1], reverse = True)[:topWordsCount])
     largestRadius = int (topWordsCount / 5)
