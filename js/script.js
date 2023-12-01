@@ -3,7 +3,12 @@ async function loadData () {
     const songsData = await d3.json('Data/songs.json');
     const songsFeaturesData = await d3.json('Data/song_features.json');
     const heatMapData = await d3.csv("Data/genreDistribution.csv");
-    const clusterPlotData = await d3.json("Data/wordDistribution.json");
+
+    const clusterPlotData1 = await d3.json("Data/wordDistribution1.json");
+    const clusterPlotData2 = await d3.json("Data/wordDistribution2.json");
+    const clusterPlotData3 = await d3.json("Data/wordDistribution3.json");
+    const clusterPlotData4 = await d3.json("Data/wordDistribution4.json");
+    const clusterMetaData = await d3.json("Data/wordMetaData.json");
 
     for (const key in songsData) {
         songsFeaturesData[key]['name'] = songsData[key]['name'];
@@ -12,7 +17,13 @@ async function loadData () {
     return {
         "songsFeaturesData" : songsFeaturesData, 
         "heatMapData" : heatMapData,
-        "clusterPlotData": clusterPlotData
+        "clusterPlotData": {
+            "clusterPlotData1": clusterPlotData1,
+            "clusterPlotData2": clusterPlotData2,
+            "clusterPlotData3": clusterPlotData3,
+            "clusterPlotData4": clusterPlotData4,
+            "clusterMetaData": clusterMetaData,
+        }
     };
 }
 
