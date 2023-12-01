@@ -49,6 +49,7 @@ body {
 }
 
 .visualization {
+    overflow: hidden;
     flex: 1; /* Take up remaining vertical space */
     display: flex;
     flex-direction: row;

@@ -41,17 +41,23 @@ class cluster {
         }
         // console.log(clusterPlotData);
 
+        let divElement = d3.select('.visualization').node();
+
+        // Get the width and height using standard JavaScript properties
+        let divWidth = divElement.clientWidth;
+        let divHeight = divElement.clientHeight;
+
         const margin = { top: 0, right: 0, bottom: 0, left: 0 };
-        const width = 1650 - margin.left - margin.right;
-        const height = 1200 - margin.top - margin.bottom;
+        const width = divWidth - margin.left - margin.right;
+        const height = divHeight - margin.top - margin.bottom;
 
         let visContainer = d3.select("#clusterMap");
         visContainer.attr("width", width)
-            .attr("height", height)
-            .append('rect')
-            .attr('width', '100%')
-            .attr('height', '100%')
-            .attr('fill', '#15150d');
+                .attr("height", height)
+                .append('rect')
+                .attr('width', '100%')
+                .attr('height', '100%')
+                .attr('fill', '#333');
 
         const xScale = d3.scaleBand()
                          .domain([1, 2, 3, 4, 5, 6, 7])
@@ -67,18 +73,16 @@ class cluster {
                                  .join("circle")
                                  .attr("class", d => `node ${d.word}`)
                                  .attr("r", d => d.radius)
-                                 .attr("cx", d => xScale(d) + xScale.bandwidth() / 2)
-                                 .attr("cy", height / 2)
                                  .style("fill", d => color(d.group))
                                  .style("opacity", 0.6)
                                  .attr("stroke", "white")
                                  .style("stroke-width", 0)
                                  .on('mouseover', handleMouseOver)
                                  .on('mouseout', handleMouseOut)
-                                 .call(d3.drag()
-                                         .on("start", dragstarted)
-                                         .on("drag", dragged)
-                                         .on("end", dragended));
+                                //  .call(d3.drag()
+                                //          .on("start", dragstarted)
+                                //          .on("drag", dragged)
+                                //          .on("end", dragended));
 
         const ticks = xScale.domain().slice(1);
 
@@ -187,11 +191,14 @@ class cluster {
         }
 
         const simulation = d3.forceSimulation()
-            .force("x", d3.forceX().strength(1.0).x(d => xScale(d.group)))
-            .force("y", d3.forceY().strength(0.1).y(height / 2))
+            .force("x", d3.forceX().strength(0.5).x(d => xScale(d.group) - xScale(d.group) * 0.2))
+            .force("y", d3.forceY().strength(0.3).y(height / 2))
             .force("center", d3.forceCenter().x(width / 2 + width / 14).y(height / 2)) // Attraction to the center of the svg area
             .force("charge", d3.forceManyBody().strength(8.0)) // Nodes are attracted one each other of value is > 0
-            .force("collide", d3.forceCollide().strength(0.1).radius(25).iterations(1)) // Force that avoids circle overlapping
+            .force("collide", d3.forceCollide().strength(0.5).radius(d => d.radius + 2).iterations(8)) // Force that avoids circle overlapping
+            .alpha(0.4)
+            .alphaDecay(0.05)
+
 
         simulation.nodes(clusterPlotData)
                   .on("tick", function (d) {
