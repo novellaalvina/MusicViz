@@ -17,13 +17,41 @@ class spider {
                                 .append('div')
                                 .attr('id', 'dropContainer');
 
-        let dropdown = dropContainer
+        let dropdown1 = dropContainer
+                            .append('div')
+                            .attr('class', 'spiderDataRow')
+                            .attr('id', 'dropdown1div')
                             .append('select')
                             .on('change', (event) => {
-                                this.plotSpider(event.target.value);
+                                this.plotSpider1(event.target.value);
+                            });
+        
+        d3.select('#dropdown1div')
+            .append('div')
+            .attr('id', 'data1')
+
+        let dropdown2 = dropContainer
+                            .append('div')
+                            .attr('class', 'spiderDataRow')
+                            .attr('id', 'dropdown2div')
+                            .append('select')
+                            .on('change', (event) => {
+                                this.plotSpider2(event.target.value);
                             });
             
-        dropdown
+        d3.select('#dropdown2div')
+            .append('div')
+            .attr('id', 'data2')
+
+        dropdown1
+            .selectAll('option')
+            .data(Object.keys(this.globalApplicationState.spiderData))
+            .enter()
+            .append('option')
+            .text(d => this.globalApplicationState.spiderData[d]['name'])
+            .attr('value', d => d);
+        
+        dropdown2
             .selectAll('option')
             .data(Object.keys(this.globalApplicationState.spiderData))
             .enter()
@@ -39,8 +67,11 @@ class spider {
 
         this.setupAxes();
         
-        let initSong = dropdown.property('value');
-        this.plotSpider(initSong);
+        let initSong1 = dropdown1.property('value');
+        this.plotSpider1(initSong1);
+
+        let initSong2 = dropdown2.property('value');
+        this.plotSpider2(initSong2);
     }
 
     setupAxes() {
@@ -140,18 +171,18 @@ class spider {
             .text(d => d[1]);
     }
 
-    plotSpider(song) {
+    plotSpider1(song) {
         console.log('plotting song', this.globalApplicationState.spiderData[song].name, song)
         
         let songFeatures = this.globalApplicationState.spiderData[song]
 
         let data = [[0, songFeatures.danceability], [1, songFeatures.energy], [2, songFeatures.acousticness], [3, songFeatures.speechiness], [4, songFeatures.valence], [0, songFeatures.danceability]];
 
-        d3.select('.dataplot').remove()
+        d3.select('.dataplot1').remove()
 
         let dataPlot = d3.select('#spiderChart')
                          .append('g')
-                         .attr('class', 'dataplot');
+                         .attr('class', 'dataplot1');
 
         console.log(data);
 
@@ -161,12 +192,72 @@ class spider {
             .enter()
             .append('path')
             .attr('d', this.line)
-            .attr('stroke-width', 3)
+            .attr('stroke-width', 2)
             .attr('stroke', 'blue')
             .attr('fill', 'blue')
-            .attr('stroke-opacity', 1)
-            .attr('fill-opacity', 0.5)
+            .attr('stroke-opacity', 0.5)
+            .attr('fill-opacity', 0.3)
             .attr('stroke-linejoin', 'round')
             .attr('stroke-linecap', 'round');
+        
+        d3.select('#data1text').remove()
+
+        let dataText = d3.select('#data1')
+                            .append('p')
+                            .attr('id', 'data1text');
+
+        dataText.html(`
+            Danceability: ${songFeatures.danceability}<br>
+            Energy: ${songFeatures.energy}<br>
+            Acousticness: ${songFeatures.acousticness}<br>
+            Speechiness: ${songFeatures.speechiness}<br>
+            Valence: ${songFeatures.valence}<br>
+            Danceability: ${songFeatures.danceability}
+        `);
+    }
+
+    plotSpider2(song) {
+        console.log('plotting song', this.globalApplicationState.spiderData[song].name, song)
+        
+        let songFeatures = this.globalApplicationState.spiderData[song]
+
+        let data = [[0, songFeatures.danceability], [1, songFeatures.energy], [2, songFeatures.acousticness], [3, songFeatures.speechiness], [4, songFeatures.valence], [0, songFeatures.danceability]];
+
+        d3.select('.dataplot2').remove()
+
+        let dataPlot = d3.select('#spiderChart')
+                         .append('g')
+                         .attr('class', 'dataplot2');
+
+        console.log(data);
+
+        dataPlot
+            .selectAll('path')
+            .data([data])
+            .enter()
+            .append('path')
+            .attr('d', this.line)
+            .attr('stroke-width', 2)
+            .attr('stroke', 'red')
+            .attr('fill', 'red')
+            .attr('stroke-opacity', 0.5)
+            .attr('fill-opacity', 0.3)
+            .attr('stroke-linejoin', 'round')
+            .attr('stroke-linecap', 'round');
+
+        d3.select('#data2text').remove()
+
+        let dataText = d3.select('#data2')
+                            .append('p')
+                            .attr('id', 'data2text');
+        
+        dataText.html(`
+            Danceability: ${songFeatures.danceability}<br>
+            Energy: ${songFeatures.energy}<br>
+            Acousticness: ${songFeatures.acousticness}<br>
+            Speechiness: ${songFeatures.speechiness}<br>
+            Valence: ${songFeatures.valence}<br>
+            Danceability: ${songFeatures.danceability}
+        `);
     }
 };
