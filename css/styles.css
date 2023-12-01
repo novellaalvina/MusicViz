@@ -115,3 +115,8 @@ select {
 .tick text {
     font-size: 1.15em;
 }
+
+.node:hover{
+    stroke-width: 2px !important;
+    opacity: 1 !important;
+}
