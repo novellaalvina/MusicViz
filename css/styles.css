@@ -55,10 +55,10 @@ body {
     width: 85%;
     position: relative;
     margin: 0 auto 20px auto; /* Center the visualization div and add margin */
-    background-color: #f0f0f0; /* Adjust background color as needed */
-    border: 1px solid #ccc; /* Add a border for visual distinction */
-    border-radius: 8px; /* Add rounded corners */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); /* Add a subtle box shadow */
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 }
 
 #dropContainer {
