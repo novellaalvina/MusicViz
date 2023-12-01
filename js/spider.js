@@ -22,6 +22,7 @@ class spider {
                             .attr('class', 'spiderDataRow')
                             .attr('id', 'dropdown1div')
                             .append('select')
+                            .attr('id', 'options1')
                             .on('change', (event) => {
                                 this.plotSpider1(event.target.value);
                             });
@@ -35,6 +36,7 @@ class spider {
                             .attr('class', 'spiderDataRow')
                             .attr('id', 'dropdown2div')
                             .append('select')
+                            .attr('id', 'options2')
                             .on('change', (event) => {
                                 this.plotSpider2(event.target.value);
                             });
@@ -207,6 +209,7 @@ class spider {
                             .attr('id', 'data1text');
 
         dataText.html(`
+            Song #1<br>
             Danceability: ${songFeatures.danceability}<br>
             Energy: ${songFeatures.energy}<br>
             Acousticness: ${songFeatures.acousticness}<br>
@@ -252,6 +255,7 @@ class spider {
                             .attr('id', 'data2text');
         
         dataText.html(`
+            Song #2<br>
             Danceability: ${songFeatures.danceability}<br>
             Energy: ${songFeatures.energy}<br>
             Acousticness: ${songFeatures.acousticness}<br>
