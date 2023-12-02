@@ -2,9 +2,9 @@
 final-project-chipmunks created by GitHub Classroom
 
 ## Team
-1. Avishek Choudhury
-2. Jinol Shah
-3. Novella Alvina
+1. Avishek Choudhury - u1428226
+2. Jinol Shah - u1472606
+3. Novella Alvina - u1413401
 
 ## Visualization for Music Data
 This project delves into the vast and dynamic world of music, recognizing its ever-changing nature 
