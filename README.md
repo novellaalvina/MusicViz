@@ -28,7 +28,7 @@ Repo: https://github.com/dataviscourse2023/final-project-chipmunks
 <br>Library used: d3
 
 ## Final Submission
-Project Website: http:projectwebiste.com <br>
+Project Website: [https://dataviscourse2023.github.io/final_project_MV/](https://dataviscourse2023.github.io/final_project_MV/)<br>
 Project Source Code: [https://github.com/dataviscourse2023/final-project-chipmunks/tree/main](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main)<br>
 Project Screen-Cast: [https://youtu.be/QBHgvI3V9Ok](https://youtu.be/QBHgvI3V9Ok)<br>
 Data: [https://github.com/dataviscourse2023/final-project-naep/tree/main/data](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main/Data)<br>
