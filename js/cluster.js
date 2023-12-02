@@ -17,11 +17,29 @@ class cluster {
             .append('svg')
             .attr('id', 'clusterMap');
 
-        this.plotCluster();
+        this.plotCluster(4);
     }
 
-    plotCluster() {
-        let dropDownVal = 2;
+    plotCluster(dropDownVal) {
+        let divElement = d3.select('.visualization').node();
+
+        // Get the width and height using standard JavaScript properties
+        let divWidth = divElement.clientWidth;
+        let divHeight = divElement.clientHeight;
+
+        const margin = { top: 0, right: 0, bottom: 0, left: 0 };
+        const width = divWidth - margin.left - margin.right;
+        const height = divHeight - margin.top - margin.bottom;
+
+        let visContainer = d3.select("#clusterMap");
+        visContainer.attr("width", width)
+                    .attr("height", height)
+                    .append('rect')
+                    .attr('width', '100%')
+                    .attr('height', '100%')
+                    .attr('fill', '#15150d');
+
+        // let dropDownVal = 4;
         let percent = ["0.5", "1", "1.5", "2"];
         let metaData = this.clusterData["clusterMetaData"][percent[dropDownVal - 1]];
         let datasetNm = `clusterPlotData${dropDownVal}`;
@@ -41,23 +59,7 @@ class cluster {
         }
         // console.log(clusterPlotData);
 
-        let divElement = d3.select('.visualization').node();
-
-        // Get the width and height using standard JavaScript properties
-        let divWidth = divElement.clientWidth;
-        let divHeight = divElement.clientHeight;
-
-        const margin = { top: 0, right: 0, bottom: 0, left: 0 };
-        const width = divWidth - margin.left - margin.right;
-        const height = divHeight - margin.top - margin.bottom;
-
-        let visContainer = d3.select("#clusterMap");
-        visContainer.attr("width", width)
-                .attr("height", height)
-                .append('rect')
-                .attr('width', '100%')
-                .attr('height', '100%')
-                .attr('fill', '#333');
+        
 
         const xScale = d3.scaleBand()
                          .domain([1, 2, 3, 4, 5, 6, 7])
@@ -84,17 +86,17 @@ class cluster {
                                 //          .on("drag", dragged)
                                 //          .on("end", dragended));
 
-        const ticks = xScale.domain().slice(1);
+        // const ticks = xScale.domain().slice(1);
 
-        visContainer.selectAll('line')
-            .data(ticks)
-            .enter()
-            .append('line')
-            .attr('x1', d => xScale(d))
-            .attr('x2', d => xScale(d))
-            .attr('y1', 20)
-            .attr('y2', height - 20)
-            .attr('stroke', '#A9A9A9');
+        // visContainer.selectAll('line')
+        //     .data(ticks)
+        //     .enter()
+        //     .append('line')
+        //     .attr('x1', d => xScale(d))
+        //     .attr('x2', d => xScale(d))
+        //     .attr('y1', 20)
+        //     .attr('y2', height - 20)
+        //     .attr('stroke', '#A9A9A9');
 
         const tickTexts = xScale.domain();
         visContainer.selectAll('text')
@@ -141,7 +143,7 @@ class cluster {
 
             wordList.forEach(function(wordDict) {
                 let xPos = ((wordDict.decade - 1940) / 10) * (width / 7) - width/9;
-                let yPos = height - height/10;
+                let yPos = height - height/8;
 
                 let tooltip = visContainer.append('g')
                 .attr('class', 'tooltip')
@@ -150,7 +152,7 @@ class cluster {
             // Create a white rectangle with border
                 tooltip.append('rect')
                     .attr('width', 130)
-                    .attr('height', 90)
+                    .attr('height', 100)
                     .attr('fill', 'rgba(255,255,255,0.1)') // Transparent white background
                     .attr('stroke', 'white') // White border
                     .attr('stroke-width', 2)
@@ -160,21 +162,27 @@ class cluster {
 
             // Add text to the tooltip
             tooltip.append('text')
+                .text('Decade: ' + wordDict.decade + 's') 
+                .attr('x', xPos + 10)
+                .attr('y', yPos + 25)
+                .attr('fill', 'white');
+
+            tooltip.append('text')
                 .text('Word: ' + wordDict.word) 
-                .attr('x', xPos + 5)
-                .attr('y', yPos + 20)
+                .attr('x', xPos + 10)
+                .attr('y', yPos + 45)
                 .attr('fill', 'white');
 
             tooltip.append('text')
                 .text('Count: ' + wordDict.count) 
-                .attr('x', xPos + 5)
-                .attr('y', yPos + 40)
+                .attr('x', xPos + 10)
+                .attr('y', yPos + 65)
                 .attr('fill', 'white');
 
             tooltip.append('text')
                 .text('Rank: ' + wordDict.rank) 
-                .attr('x', xPos + 5)
-                .attr('y', yPos + 60)
+                .attr('x', xPos + 10)
+                .attr('y', yPos + 85)
                 .attr('fill', 'white');
 
             // Show the tooltip
@@ -191,11 +199,11 @@ class cluster {
         }
 
         const simulation = d3.forceSimulation()
-            .force("x", d3.forceX().strength(0.5).x(d => xScale(d.group) - xScale(d.group) * 0.2))
+            .force("x", d3.forceX().strength(1.0).x(d => xScale(d.group) - xScale(d.group) * 0.2))
             .force("y", d3.forceY().strength(0.3).y(height / 2))
-            .force("center", d3.forceCenter().x(width / 2 + width / 14).y(height / 2)) // Attraction to the center of the svg area
+            .force("center", d3.forceCenter().x(width / 2).y(height / 2)) // Attraction to the center of the svg area
             .force("charge", d3.forceManyBody().strength(8.0)) // Nodes are attracted one each other of value is > 0
-            .force("collide", d3.forceCollide().strength(0.5).radius(d => d.radius + 2).iterations(8)) // Force that avoids circle overlapping
+            .force("collide", d3.forceCollide().strength(0.3).radius(d => d.radius + 1).iterations(8)) // Force that avoids circle overlapping
             .alpha(0.4)
             .alphaDecay(0.05)
 

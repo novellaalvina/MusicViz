@@ -99,9 +99,9 @@ for key in wordDictionary:
 
             count = 0
             for words in wordDictionary1[key]:
-                wordDictionary1[key][words] = [wordDictionary1[key][words], largestRadius]
+                wordDictionary1[key][words] = [wordDictionary1[key][words], largestRadius/0.8]
                 count += 1
-                largestRadius, count = (largestRadius - 1, 0) if count == 5 else (largestRadius, count)
+                largestRadius, count = (largestRadius - 1, 0) if count == 10 else (largestRadius, count)
 
         elif percent == 1:
             wordDictionary2[key] = dict(sortedDictionary[:topWordsCount])
@@ -109,9 +109,9 @@ for key in wordDictionary:
 
             count = 0
             for words in wordDictionary2[key]:
-                wordDictionary2[key][words] = [wordDictionary2[key][words], largestRadius]
+                wordDictionary2[key][words] = [wordDictionary2[key][words], largestRadius/1]
                 count += 1
-                largestRadius, count = (largestRadius - 1, 0) if count == 5 else (largestRadius, count)
+                largestRadius, count = (largestRadius - 1, 0) if count == 10 else (largestRadius, count)
 
         elif percent == 1.5:
             wordDictionary3[key] = dict(sortedDictionary[:topWordsCount])
@@ -119,9 +119,9 @@ for key in wordDictionary:
 
             count = 0
             for words in wordDictionary3[key]:
-                wordDictionary3[key][words] = [wordDictionary3[key][words], largestRadius]
+                wordDictionary3[key][words] = [wordDictionary3[key][words], largestRadius/1.3]
                 count += 1
-                largestRadius, count = (largestRadius - 1, 0) if count == 5 else (largestRadius, count)
+                largestRadius, count = (largestRadius - 1, 0) if count == 10 else (largestRadius, count)
 
         else:
             wordDictionary4[key] = dict(sortedDictionary[:topWordsCount])
@@ -129,9 +129,9 @@ for key in wordDictionary:
 
             count = 0
             for words in wordDictionary4[key]:
-                wordDictionary4[key][words] = [wordDictionary4[key][words], largestRadius]
+                wordDictionary4[key][words] = [wordDictionary4[key][words], largestRadius/1.6]
                 count += 1
-                largestRadius, count = (largestRadius - 1, 0) if count == 5 else (largestRadius, count)
+                largestRadius, count = ((largestRadius - 1), 0) if count == 10 else (largestRadius, count)
 
 with open("Data/wordDistribution1.json", "w") as outfile: 
     outfile.write(json.dumps(wordDictionary1, indent=4))
