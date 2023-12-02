@@ -32,7 +32,7 @@ Project Website: http:projectwebiste.com <br>
 Project Source Code: [https://github.com/dataviscourse2023/final-project-chipmunks/tree/main](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main)<br>
 Project Screen-Cast: projectscreencast.com <br>
 Data: [https://github.com/dataviscourse2023/final-project-naep/tree/main/data](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main/Data)<br>
-Process Book: HTML PDF
+Process Book: [https://github.com/dataviscourse2023/final-project-chipmunks/blob/main/Process%20Book.pdf](https://github.com/dataviscourse2023/final-project-chipmunks/blob/main/Process%20Book.pdf)<br>
 
 ## Highlights
 **1. Home Page**
