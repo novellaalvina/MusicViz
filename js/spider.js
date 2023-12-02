@@ -257,8 +257,7 @@ class spider {
             Energy: ${songFeatures.energy}<br>
             Acousticness: ${songFeatures.acousticness}<br>
             Speechiness: ${songFeatures.speechiness}<br>
-            Valence: ${songFeatures.valence}<br>
-            Danceability: ${songFeatures.danceability}
+            Valence: ${songFeatures.valence}
         `);
     }
 
@@ -303,8 +302,7 @@ class spider {
             Energy: ${songFeatures.energy}<br>
             Acousticness: ${songFeatures.acousticness}<br>
             Speechiness: ${songFeatures.speechiness}<br>
-            Valence: ${songFeatures.valence}<br>
-            Danceability: ${songFeatures.danceability}
+            Valence: ${songFeatures.valence}
         `);
     }
 };
