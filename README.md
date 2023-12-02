@@ -30,7 +30,7 @@ Library used: d3
 ## Final Submission
 Project Website: http:projectwebiste.com <br>
 Project Source Code: [https://github.com/dataviscourse2023/final-project-chipmunks/tree/main](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main)<br>
-Project Screen-Cast: projectscreencast.com <br>
+Project Screen-Cast: [https://youtu.be/QBHgvI3V9Ok](https://youtu.be/QBHgvI3V9Ok)<br>
 Data: [https://github.com/dataviscourse2023/final-project-naep/tree/main/data](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main/Data)<br>
 Process Book: [https://github.com/dataviscourse2023/final-project-chipmunks/blob/main/Process%20Book.pdf](https://github.com/dataviscourse2023/final-project-chipmunks/blob/main/Process%20Book.pdf)<br>
 
@@ -52,8 +52,3 @@ Process Book: [https://github.com/dataviscourse2023/final-project-chipmunks/blob
    <br> Cluster Plot Analysis of Top 1% Unique Words Across Decades in Song Lyrics. The presented cluster plot offers a comprehensive insight into the lexical landscape of songs spanning from the 1950s to the 2010s. 
 <br> Feature: bubble mouse hover information
 <br> mouse hover highlights instances of the same work in different decades with small key detail window also pops up at the bottom of the screen only if the word is present in that decade.
-
-## Contribution
-1. Avishek: heat map, clustered bubble chart
-2. Jinol: data scraping, home page, features for spider chart and heat map
-3. Novella: spider chart
