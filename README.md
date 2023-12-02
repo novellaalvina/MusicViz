@@ -49,6 +49,6 @@ Process Book: [https://github.com/dataviscourse2023/final-project-chipmunks/blob
 <br> we can have more detail of the cells when going through them.
 
 **4. Clustered Bubble Chart**
-   <br> Cluster Plot Analysis of Top 1% Unique Words Across Decades in Song Lyrics. The presented cluster plot offers a comprehensive insight into the lexical landscape of songs spanning from the 1950s to the 2010s. 
+   <br> Cluster plot analysis of top 1% unique words across decades in song lyrics. The presented cluster plot offers a comprehensive insight into the lexical landscape of songs spanning from the 1950s to the 2010s. 
 <br> Feature: bubble mouse hover information
 <br> mouse hover highlights instances of the same work in different decades with small key detail window also pops up at the bottom of the screen only if the word is present in that decade.
