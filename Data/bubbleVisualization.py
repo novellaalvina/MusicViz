@@ -129,7 +129,7 @@ for key in wordDictionary:
 
             count = 0
             for words in wordDictionary4[key]:
-                wordDictionary4[key][words] = [wordDictionary4[key][words], largestRadius/1.6]
+                wordDictionary4[key][words] = [wordDictionary4[key][words], largestRadius/1.7]
                 count += 1
                 largestRadius, count = ((largestRadius - 1), 0) if count == 10 else (largestRadius, count)
 
