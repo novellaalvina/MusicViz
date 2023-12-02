@@ -101,7 +101,8 @@ body {
     color: white;
     width: 80%;
     margin-top: 5px;
-    line-height: 2;
+    line-height: 2vw;
+    font-size: 1vw;
 }
 
 select {
@@ -122,6 +123,18 @@ select {
 
 .tick text {
     font-size: 1.15em;
+}
+
+#note {
+    font-size: 8vw;
+    text-align: center;
+    margin: 8% 0%;
+}
+
+#hometext {
+    text-align: center;
+    line-height: 2;
+    margin: 0% 20%;
 }
 
 /* .node:hover{
