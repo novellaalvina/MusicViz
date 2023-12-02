@@ -27,10 +27,10 @@ Hopefully, we can contribute our work to music resources as a valuable resource.
 Repo: https://github.com/dataviscourse2023/final-project-chipmunks
 
 ## Final Submission
-Project Website: https://dataviscourse2023.github.io/final-project-naep/naep.html
-Project Source Code: [https://github.com/dataviscourse2023/final-project-naep](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main)
-Project Screen-Cast: NAEP Visualization Screen-Cast
-Data: [https://github.com/dataviscourse2023/final-project-naep/tree/main/data](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main/Data)
+Project Website: https://dataviscourse2023.github.io/final-project-naep/naep.html <br>
+Project Source Code: [https://github.com/dataviscourse2023/final-project-naep](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main)<br>
+Project Screen-Cast: NAEP Visualization Screen-Cast<br>
+Data: [https://github.com/dataviscourse2023/final-project-naep/tree/main/data](https://github.com/dataviscourse2023/final-project-chipmunks/tree/main/Data)<br>
 Process Book: HTML PDF
 
 ## Highlights
