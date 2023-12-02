@@ -76,13 +76,19 @@ class spider {
             <div id="arrowIcon">&#9650;</div>
         </div>
         <div id="sliderContent">
-            <p id="spiderDesc">
-            Danceability: Danceability describes how suitable a track is for dancing based on a combination of musical elements including tempo, rhythm stability, beat strength, and overall regularity.
-            <br><br>Energy: Energy is a measure from 0.0 to 1.0 and represents a perceptual measure of intensity and activity. Typically, energetic tracks feel fast, loud, and noisy. For example, death metal has high energy, while a Bach prelude scores low on the scale. Perceptual features contributing to this attribute include dynamic range, perceived loudness, timbre, onset rate, and general entropy.
-            <br><br>Acousticness: A confidence measure of whether the track is acoustic.
-            <br><br>Speechiness: Speechiness detects the presence of spoken words in a track i.e. how wordy the song in comparison to the instruments.
-            <br><br>Valence: Describes the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative (e.g. sad, depressed, angry)  
-            </p>
+        <p id="spiderDesc">
+            <strong>All measures range from 0 to 1</strong>
+            <br><br>
+            <strong>Danceability:</strong> Danceability describes how suitable a track is for dancing based on a combination of musical elements including tempo, rhythm stability, beat strength, and overall regularity.
+            <br><br>
+            <strong>Energy:</strong> Energy represents a perceptual measure of intensity and activity. Typically, energetic tracks feel fast, loud, and noisy. For example, death metal has high energy, while a Bach prelude scores low on the scale. Perceptual features contributing to this attribute include dynamic range, perceived loudness, timbre, onset rate, and general entropy.
+            <br><br>
+            <strong>Acousticness:</strong> A confidence measure of whether the track is acoustic.
+            <br><br>
+            <strong>Speechiness:</strong> Speechiness detects the presence of spoken words in a track i.e. how wordy the song in comparison to the instruments.
+            <br><br>
+            <strong>Valence:</strong> Describes the musical positiveness conveyed by a track. Tracks with high valence sound more positive (e.g. happy, cheerful, euphoric), while tracks with low valence sound more negative (e.g. sad, depressed, angry)
+        </p>
         </div>
         `
 

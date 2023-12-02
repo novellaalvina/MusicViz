@@ -136,7 +136,7 @@ body {
     text-align: left;
     padding: 20px;
     color: #333;
-    font-size: 1vw;
+    font-size: 0.8vw;
     line-height: 1.2vw;
 }
 
@@ -209,6 +209,16 @@ select {
     text-align: center;
     line-height: 2;
     margin: 0% 20%;
+}
+
+.metaInfo {
+    font-size: 0.8vw;
+    text-anchor: middle;
+}
+
+.tooltip {
+    font-size: 0.7vw;
+    text-anchor: middle;
 }
 
 /* .node:hover{

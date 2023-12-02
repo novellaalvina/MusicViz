@@ -62,7 +62,7 @@ class cluster {
         //     .style('pointer-events', 'none')
         //     .attr('fill', "white");
 
-            this.plotCluster(4);
+            this.plotCluster(2);
     }
 
     plotCluster(dropDownVal) {
@@ -139,7 +139,7 @@ class cluster {
             .attr('fill', "white");
 
         metaData.forEach(function (decadeInfo) {
-            let xPos = ((decadeInfo.decade - 1940) / 10) * (width / 7) - width / 8;
+            let xPos = ((decadeInfo.decade - 1940) / 10) * (width / 7) - width / 14;
             let yPos = height / 15;
 
             let metaInfo = visContainer.append('g')
@@ -171,7 +171,7 @@ class cluster {
             let wordList = clusterPlotData.filter(wordDict => wordDict.word === d.word);
 
             wordList.forEach(function (wordDict) {
-                let xPos = ((wordDict.decade - 1940) / 10) * (width / 7) - width / 9;
+                let xPos = ((wordDict.decade - 1940) / 10) * (width / 7) - width / 14;
                 let yPos = height - height / 8;
 
                 let tooltip = visContainer.append('g')
@@ -180,38 +180,38 @@ class cluster {
 
                 // Create a white rectangle with border
                 tooltip.append('rect')
-                    .attr('width', 130)
-                    .attr('height', 100)
+                    .attr('width', width/14)
+                    .attr('height', '80px')
                     .attr('fill', 'rgba(255,255,255,0.1)') // Transparent white background
                     .attr('stroke', 'white') // White border
                     .attr('stroke-width', 2)
                     .attr('rx', 2)
-                    .attr('x', xPos)
+                    .attr('x', xPos - width/14 + width/28)
                     .attr('y', yPos);
 
                 // Add text to the tooltip
                 tooltip.append('text')
                     .text('Decade: ' + wordDict.decade + 's')
-                    .attr('x', xPos + 10)
-                    .attr('y', yPos + 25)
+                    .attr('x', xPos)
+                    .attr('y', yPos + 13)
                     .attr('fill', 'white');
 
                 tooltip.append('text')
                     .text('Word: ' + wordDict.word)
-                    .attr('x', xPos + 10)
-                    .attr('y', yPos + 45)
+                    .attr('x', xPos)
+                    .attr('y', yPos + 33)
                     .attr('fill', 'white');
 
                 tooltip.append('text')
                     .text('Count: ' + wordDict.count)
-                    .attr('x', xPos + 10)
-                    .attr('y', yPos + 65)
+                    .attr('x', xPos)
+                    .attr('y', yPos + 53)
                     .attr('fill', 'white');
 
                 tooltip.append('text')
                     .text('Rank: ' + wordDict.rank)
-                    .attr('x', xPos + 10)
-                    .attr('y', yPos + 85)
+                    .attr('x', xPos)
+                    .attr('y', yPos + 73)
                     .attr('fill', 'white');
 
                 // Show the tooltip
