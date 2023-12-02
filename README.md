@@ -25,7 +25,7 @@ The ultimate goal is to gain insights into music trends, contributing to the kno
 Hopefully, we can contribute our work to music resources as a valuable resource.
 
 Repo: https://github.com/dataviscourse2023/final-project-chipmunks
-Library used: d3
+<br>Library used: d3
 
 ## Final Submission
 Project Website: http:projectwebiste.com <br>
